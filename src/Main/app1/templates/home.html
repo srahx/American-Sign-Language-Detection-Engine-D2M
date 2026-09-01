@@ -1892,12 +1892,12 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: grayscale(0.85) contrast(1.05) brightness(0.85);
+      filter: contrast(1.05) brightness(0.85);
       transition: filter .6s var(--ease), transform .8s var(--ease);
     }
 
     .gallery-card:hover video {
-      filter: grayscale(0.55) contrast(1.08) brightness(1);
+      filter: contrast(1.08) brightness(1);
       transform: scale(1.04);
     }
 
@@ -2137,14 +2137,14 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: grayscale(0.9) contrast(1.08) brightness(0.88);
+      filter: contrast(1.08) brightness(0.88);
       transition: filter 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
       background: #0a0a0b;
     }
 
     .vi-card:hover .vi-video,
     .vi-card:focus-within .vi-video {
-      filter: grayscale(0.62) contrast(1.12) brightness(1.02);
+      filter: contrast(1.12) brightness(1.02);
       transform: scale(1.035);
     }
 
@@ -3061,50 +3061,50 @@
     (function initVisualIntelligenceGallery() {
       const VIDEO_DATA = [
         {
-          src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-          poster: '',
+          src: 'https://www.youtube.com/embed/HOkTaQebbjM?si=hmwPHQRPemwgpvpM',
+          poster: 'static/images/communication_barrier.png',
           title: 'Communication Barriers',
           desc: 'People who rely on sign language can struggle to communicate with individuals who have limited understanding of sign language.'
         },
         {
           src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-          poster: '',
+          poster: '/static/images/limited_availability.png',
           title: 'Limited Public Accessibility',
           desc: 'Healthcare, education, government services, and public spaces often lack accessible communication support for sign language users.'
         },
         {
           src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-          poster: '',
+          poster: '/static/images/complex_handgesture.png',
           title: 'Complex Hand Gestures',
           desc: 'Subtle finger positions, hand orientations, rapid movements, and overlapping gestures can be difficult to interpret accurately.'
         },
         {
           src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
-          poster: '',
+          poster: '/static/images/Uncontrolled_Environments.png',
           title: 'Uncontrolled Environments',
           desc: 'Poor lighting, complex backgrounds, camera angles, distance, and visual obstructions can significantly reduce recognition reliability.'
         },
         {
           src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
-          poster: '',
+          poster: '/static/images/Real-Time_Communication_Gaps.png',
           title: 'Real-Time Communication Gaps',
           desc: 'Delayed interpretation can interrupt natural conversations and make real-time interaction difficult for sign language users.'
         },
         {
           src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
-          poster: '',
+          poster: '/static/images/Recognition_Under_Occlusion.png',
           title: 'Recognition Under Occlusion',
           desc: 'Partial hand obstruction, overlapping gestures, and crowded visual scenes can cause conventional vision systems to misinterpret signs.'
         },
         {
           src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
-          poster: '',
+          poster: '/staticimages/Language-Specific_Challenges.png',
           title: 'Language-Specific Challenges',
           desc: 'Indian Sign Language and American Sign Language differ in vocabulary, structure, and gesture conventions, requiring specialised recognition capabilities.'
         },
         {
           src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
-          poster: '',
+          poster: '/static/images/Lack_of_Unified_Solutions.png',
           title: 'Lack of Unified Solutions',
           desc: 'Many existing solutions focus on limited sign vocabularies or controlled environments, leaving users without reliable recognition across diverse real-world scenarios.'
         }

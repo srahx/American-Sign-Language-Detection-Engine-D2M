@@ -1,19 +1,459 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>App 3</title>
-  </head>
-  <body>
-    <h1>App 3 Home</h1>
-    <p>This is the App 3 page.</p>
-      <nav>
-        <a href="/app1/">App 1</a> |
-        <a href="/app2/">App 2</a> |
-        <a href="/app3/">App 3</a> |
-        <a href="/app4/">App 4</a> |
-        <a href="/app2/logout">Log out</a>
-      </nav>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App 3 — ISL Live Detection</title>
+  <style>
+    :root {
+      --sidebar-bg: #202123;
+      --sidebar-bg-soft: #2a2b2e;
+      --sidebar-border: #343541;
+      --sidebar-text: #ececf1;
+      --sidebar-text-dim: #8e8ea0;
+
+      --bg: #ffffff;
+      --bg-soft: #f7f7f8;
+      --border: #e5e5e8;
+      --text: #202123;
+      --text-dim: #6e6e80;
+
+      --accent: #10a37f;
+      --accent-dim: #0d8c6d;
+      --danger: #ef4146;
+
+      --font-sans: "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-mono: "Söhne Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .layout {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ---------------- Sidebar ---------------- */
+    .sidebar {
+      width: 300px;
+      min-width: 300px;
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--sidebar-border);
+    }
+
+    .sidebar-header {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--sidebar-border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sidebar-text-dim);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .brand-dot.live {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.25);
+    }
+
+    .status-line {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--sidebar-text-dim);
+    }
+
+    .sidebar-section-title {
+      padding: 14px 18px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--sidebar-text-dim);
+    }
+
+    .log-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .log-entry {
+      display: flex;
+      gap: 10px;
+      padding: 8px 8px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      animation: fade-in 0.25s ease;
+    }
+
+    .log-entry:hover {
+      background: var(--sidebar-bg-soft);
+    }
+
+    .log-time {
+      flex: none;
+      font-family: var(--font-mono);
+      color: var(--sidebar-text-dim);
+      padding-top: 1px;
+    }
+
+    .log-message {
+      color: var(--sidebar-text);
+      word-break: break-word;
+    }
+
+    .log-message.is-detection {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .log-empty {
+      padding: 18px;
+      font-size: 12.5px;
+      color: var(--sidebar-text-dim);
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(-2px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sidebar-footer {
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--sidebar-border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--sidebar-border);
+      background: var(--sidebar-bg-soft);
+      color: var(--sidebar-text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #35363a;
+    }
+
+    .btn.btn-danger {
+      border-color: rgba(239, 65, 70, 0.4);
+      color: #ff8a8d;
+    }
+
+    .btn.btn-danger:hover {
+      background: rgba(239, 65, 70, 0.12);
+    }
+
+    /* ---------------- Main ---------------- */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .topbar h1 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    nav.app-nav {
+      display: flex;
+      gap: 4px;
+      font-size: 13px;
+    }
+
+    nav.app-nav a {
+      padding: 6px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text-dim);
+    }
+
+    nav.app-nav a:hover {
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+
+    nav.app-nav a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      background: var(--bg-soft);
+    }
+
+    .camera-card {
+      width: 100%;
+      max-width: 780px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .camera-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .camera-card-header .title {
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 163, 127, 0.1);
+      color: var(--accent-dim);
+      letter-spacing: 0.3px;
+    }
+
+    .camera-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #0e0e10;
+    }
+
+    .camera-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .camera-hint {
+      padding: 12px 16px 16px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+
+    /* Scrollbar polish */
+    .log-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .log-list::-webkit-scrollbar-thumb {
+      background: var(--sidebar-border);
+      border-radius: 3px;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        min-width: 0;
+        height: 220px;
+        border-right: none;
+        border-bottom: 1px solid var(--sidebar-border);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- ============ Left: live detection log ============ -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-dot" id="statusDot"></span>
+          <span>ISL Detection Engine</span>
+        </div>
+        <div class="status-line" id="statusLine">Connecting…</div>
+      </div>
+
+      <div class="sidebar-section-title">Live log</div>
+      <div class="log-list" id="logList">
+        <div class="log-empty">Waiting for the camera feed to start…</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn" id="refreshBtn" type="button">Refresh</button>
+        <button class="btn btn-danger" id="stopBtn" type="button">Stop camera</button>
+      </div>
+    </aside>
+
+    <!-- ============ Right: camera + nav ============ -->
+    <div class="main">
+      <div class="topbar">
+        <h1>App 3 — Live Sign Language Detection</h1>
+        <nav class="app-nav">
+          <a href="/app1/">App 1</a>
+          <a href="/app2/">App 2</a>
+          <a href="/app3/" class="active">App 3</a>
+          <a href="/app4/">App 4</a>
+          <a href="/app2/logout">Log out</a>
+        </nav>
+      </div>
+
+      <div class="stage">
+        <div class="camera-card">
+          <div class="camera-card-header">
+            <div class="title">
+              <span>Camera</span>
+            </div>
+            <span class="pill">LIVE</span>
+          </div>
+          <div class="camera-frame">
+            <img src="/app3/video_feed" alt="Live hand gesture detection feed" />
+          </div>
+          <div class="camera-hint">
+            Show a hand sign to the camera. Detections are smoothed over a few frames
+            and appear in the log on the left as soon as they stabilize.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const logList = document.getElementById("logList");
+    const statusDot = document.getElementById("statusDot");
+    const statusLine = document.getElementById("statusLine");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const stopBtn = document.getElementById("stopBtn");
+
+    function renderLogs(entries, running) {
+      statusDot.classList.toggle("live", !!running);
+      statusLine.textContent = running ? "Engine running" : "Engine idle";
+
+      if (!entries || entries.length === 0) {
+        logList.innerHTML = '<div class="log-empty">No detections yet.</div>';
+        return;
+      }
+
+      // newest first
+      const html = entries
+        .slice()
+        .reverse()
+        .map((e) => {
+          const isDetection = /^Detected sign:/.test(e.message);
+          return `
+            <div class="log-entry">
+              <span class="log-time">${e.time}</span>
+              <span class="log-message${isDetection ? " is-detection" : ""}">${e.message}</span>
+            </div>`;
+        })
+        .join("");
+
+      logList.innerHTML = html;
+    }
+
+    async function fetchLogs() {
+      try {
+        const res = await fetch("/app3/logs", { cache: "no-store" });
+        if (!res.ok) throw new Error("bad status");
+        const data = await res.json();
+        renderLogs(data.logs, data.running);
+      } catch (err) {
+        statusLine.textContent = "Could not reach the detection engine";
+        statusDot.classList.remove("live");
+      }
+    }
+
+    refreshBtn.addEventListener("click", fetchLogs);
+
+    stopBtn.addEventListener("click", async () => {
+      stopBtn.disabled = true;
+      stopBtn.textContent = "Stopping…";
+      try {
+        await fetch("/app3/stop", { method: "POST" });
+      } finally {
+        stopBtn.disabled = false;
+        stopBtn.textContent = "Stop camera";
+        fetchLogs();
+      }
+    });
+
+    fetchLogs();
+    setInterval(fetchLogs, 1000);
+  </script>
+</body>
+
 </html>
