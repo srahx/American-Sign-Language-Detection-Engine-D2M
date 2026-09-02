@@ -13,11 +13,12 @@
       --sidebar-text: #ececf1;
       --sidebar-text-dim: #8e8ea0;
 
-      --bg: #ffffff;
-      --bg-soft: #f7f7f8;
-      --border: #e5e5e8;
-      --text: #202123;
-      --text-dim: #6e6e80;
+      /* --- dark theme for the main pane (was light before) --- */
+      --bg: #17181a;
+      --bg-soft: #1c1d20;
+      --border: #33343a;
+      --text: #ececf1;
+      --text-dim: #9a9aa5;
 
       --accent: #10a37f;
       --accent-dim: #0d8c6d;
@@ -254,12 +255,13 @@
 
     .camera-card {
       width: 100%;
-      max-width: 780px;
+      max-width: 520px;
+      margin: 0 auto;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 28px rgba(0, 0, 0, 0.45);
     }
 
     .camera-card-header {
@@ -283,15 +285,16 @@
       font-weight: 600;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(16, 163, 127, 0.1);
-      color: var(--accent-dim);
+      background: rgba(16, 163, 127, 0.15);
+      color: var(--accent);
       letter-spacing: 0.3px;
     }
 
     .camera-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      /* was 4/3 — widened a bit and grows with the larger card */
+      aspect-ratio: 16 / 10;
       background: #0e0e10;
     }
 
@@ -329,6 +332,10 @@
         height: 220px;
         border-right: none;
         border-bottom: 1px solid var(--sidebar-border);
+      }
+
+      .camera-frame {
+        aspect-ratio: 4 / 3;
       }
     }
   </style>

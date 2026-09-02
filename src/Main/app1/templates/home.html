@@ -261,25 +261,30 @@
     }
 
     .btn-primary {
-      background: var(--text-max);
-      color: var(--bg);
+      background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-dark) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
     }
 
     .btn-primary:hover {
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      transform: translateY(-1px);
-      background: var(--text-soft);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--blue-dark) 0%, #1E40AF 100%);
+      color: #FFFFFF;
     }
 
     .btn-secondary {
-      background: transparent;
+      background: #FFFFFF;
       color: var(--text-soft);
       border: 1px solid var(--border-strong);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
 
     .btn-secondary:hover {
-      border-color: var(--text-mid);
-      color: var(--text-max);
+      border-color: var(--orange-primary);
+      color: var(--orange-primary);
+      background: var(--orange-light);
+      transform: translateY(-1px);
     }
 
     .btn svg {
@@ -295,14 +300,17 @@
       right: 0;
       z-index: 100;
       padding: var(--sp-24) 0;
-      transition: background .4s var(--ease), border-color .4s var(--ease), padding .4s var(--ease);
+      transition: background .4s var(--ease), border-color .4s var(--ease), padding .4s var(--ease), box-shadow .4s var(--ease);
       border-bottom: 1px solid transparent;
+      background: rgba(248, 250, 252, 0.85);
+      backdrop-filter: blur(10px);
     }
 
     header.scrolled {
-      background: rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
       border-bottom-color: var(--border);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
       padding: var(--sp-16) 0;
     }
 
@@ -325,13 +333,14 @@
       font-family: var(--font-display);
       font-size: 16px;
       letter-spacing: 1px;
-      font-weight: 500;
+      font-weight: 600;
+      color: var(--text-max);
     }
 
     .logo-mark svg {
       width: 18px;
       height: 18px;
-      color: var(--text-max);
+      color: var(--blue-primary);
     }
 
     .logo-sub {
@@ -500,8 +509,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.35;
-      filter: grayscale(1) contrast(1.05);
+      opacity: 0.18;
+      filter: contrast(1.1);
     }
 
     .hero-media .video-empty {
@@ -521,7 +530,7 @@
     .video-empty svg {
       width: 36px;
       height: 36px;
-      color: var(--text-dim);
+      color: var(--blue-primary);
     }
 
     .video-empty .vlabel {
@@ -535,8 +544,8 @@
     }
 
     .video-empty .vlabel b {
-      color: var(--text-mid);
-      font-weight: 400;
+      color: var(--blue-primary);
+      font-weight: 500;
     }
 
     .hero-scan {
@@ -544,7 +553,7 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.6) 55%, var(--bg) 100%);
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.4) 0%, rgba(248, 250, 252, 0.85) 60%, var(--bg) 100%);
     }
 
     .hero-content {
@@ -1362,7 +1371,7 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #000000;
+      background: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1396,11 +1405,11 @@
     }
 
     .loader-spinner .track {
-      stroke: rgba(255, 255, 255, 0.12);
+      stroke: #E2E8F0;
     }
 
     .loader-spinner .arc {
-      stroke: #ffffff;
+      stroke: var(--blue-primary);
       stroke-dasharray: 88;
       stroke-dashoffset: 66;
       animation: arcMove 1.6s ease-in-out infinite;
@@ -1531,8 +1540,8 @@
       }
     }
 
-    /* ---------- Small 3D accents (supporting only, never in hero) ---------- */
-    .accent-3d {
+    /* --------- Small 3D accents (supporting only, never in hero) ---------- */
+    - .accent-3d {
       position: absolute;
       z-index: 0;
       pointer-events: none;
@@ -2369,7 +2378,7 @@
 
         <div class="nav-cta">
           <a href="#access" class="btn btn-secondary">Documentation</a>
-          <a href="#access" class="btn btn-primary">
+          <a href="/app4/" class="btn btn-primary">
             Request Access
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
@@ -2407,10 +2416,9 @@
           <div class="hero-headline">
             <p class="eyebrow fade-line" id="heroEyebrow" style="animation-delay:2.3s">Multilingual Sign Language Vision
               Intelligence</p>
-            <h1 class="h-display" id="heroTitle" data-split-text>From Visual Signals to Intelligent Recognition.</h1>
+            <h1 class="h-display" id="heroTitle" data-split-text>From Visual Signals to <span class="hl-blue">Intelligent Recognition</span>.</h1>
             <p class="fade-line" id="heroPara" style="animation-delay:2.85s">Our high-performance vision intelligence
-              system transforms real-time visual input into precise, context-aware recognition of Indian and American
-              Sign Language.</p>
+              system transforms real-time visual input into precise, context-aware recognition of <span class="hl-orange">Indian</span> and <span class="hl-blue">American Sign Language</span>.</p>
             <div class="hero-actions fade-line" id="heroActions" style="animation-delay:3.0s">
               <a href="#pipeline" class="btn btn-primary">
                 Explore the Intelligence
@@ -2433,7 +2441,7 @@
 
     <section class="vi-gallery-section" aria-labelledby="vi-heading">
       <div class="vi-gallery-header">
-        <h2 class="vi-heading" id="vi-heading">Communication Barriers Faced by Sign Language Communities</h2>
+        <h2 class="vi-heading" id="vi-heading"><span class="hl-orange">Communication Barriers</span> Faced by Sign Language Communities</h2>
       </div>
 
       <div class="vi-carousel" id="vi-carousel">
@@ -2448,7 +2456,7 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <h2 class="h2">Recognition alone does not resolve the communication barrier faced by sign language
+            <h2 class="h2">Recognition alone does not resolve the <span class="hl-orange">communication barrier</span> faced by sign language
               communities.</h2>
           </div>
           <p>Existing computer-vision systems can identify individual signs within visual input. They often fall short
@@ -2501,7 +2509,7 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <h2 class="h2">Detection is only the beginning of intelligent sign language recognition.</h2>
+            <h2 class="h2">Detection is only the beginning of <span class="hl-blue">intelligent sign language recognition</span>.</h2>
           </div>
           <p>Our hybrid vision architecture combines YOLO11 with Vision Transformer models to analyse complex hand
             gestures, spatial relationships, and contextual visual patterns across diverse real-world conditions.</p>
@@ -2558,7 +2566,7 @@
         <div class="section-head reveal">
           <div>
             <p class="eyebrow" style="margin-bottom:var(--sp-20)">Recognition Capabilities</p>
-            <h2 class="h2">Two sign language systems, unified through a hybrid vision architecture.</h2>
+            <h2 class="h2">Two sign language systems, unified through a <span class="hl-orange">hybrid vision architecture</span>.</h2>
           </div>
           <p>Our recognition framework integrates YOLO11 with Vision Transformer-based feature intelligence to identify
             complex gestures across Indian Sign Language and American Sign Language under diverse real-world conditions.
@@ -2590,7 +2598,7 @@
                 </svg>
                 <span class="status-dot"><i></i>MODEL ACTIVE</span>
               </div>
-              <h3 class="h4">Indian Sign Language (ISL)</h3>
+              <h3 class="h4"><span class="hl-orange">Indian Sign Language (ISL)</span></h3>
               <p class="p-tight">Recognises Indian Sign Language gestures through hybrid YOLO11 detection and Vision
                 Transformer feature analysis, supporting precise interpretation of complex hand configurations across
                 varied visual environments.</p>
@@ -2614,7 +2622,7 @@
                 </svg>
                 <span class="status-dot"><i></i>MODEL ACTIVE</span>
               </div>
-              <h3 class="h4">American Sign Language (ASL)</h3>
+              <h3 class="h4"><span class="hl-blue">American Sign Language (ASL)</span></h3>
               <p class="p-tight">Analyses American Sign Language gestures using transformer-enhanced visual
                 representations to capture fine-grained hand movements, spatial relationships, and complex signing
                 patterns in real time.</p>
@@ -2637,7 +2645,7 @@
           </div>
           <div class="context-copy">
             <p class="eyebrow" style="margin-bottom:var(--sp-20)">Built for Real-World Visual Complexity</p>
-            <h2 class="h3" style="margin-bottom:var(--sp-20)">Engineered for robust sign language recognition across
+            <h2 class="h3" style="margin-bottom:var(--sp-20)">Engineered for <span class="hl-blue">robust sign language recognition</span> across
               diverse environments.</h2>
             <p>Sign language recognition must operate across continuously changing visual conditions, including
               variations in illumination, background complexity, camera perspective, occlusion, hand orientation, and
@@ -2682,7 +2690,7 @@
         <div class="section-head reveal">
           <div>
             <p class="eyebrow" style="margin-bottom:var(--sp-20)">System Architecture</p>
-            <h2 class="h2">A modular pipeline from inference to interface.</h2>
+            <h2 class="h2">A modular pipeline from <span class="hl-orange">inference to interface</span>.</h2>
           </div>
           <p>Each component is chosen for a specific responsibility within the pipeline, from model training and
             tracking to the command interface itself.</p>
@@ -2783,12 +2791,12 @@
       <div class="wrap">
         <div class="cta-content reveal">
           <p class="eyebrow" style="justify-content:center; margin-bottom:var(--sp-20)">Deployment &amp; Access</p>
-          <h2 class="h2">Bridge communication through intelligent sign language recognition.</h2>
+          <h2 class="h2">Bridge communication through <span class="hl-blue">intelligent sign language recognition</span>.</h2>
           <p style="max-width:480px;">Sign Bridge AI delivers high-performance, real-time recognition for Indian and
             American Sign Language, enabling more accessible communication through advanced computer vision and hybrid
             AI inference.</p>
           <div class="cta-actions">
-            <a href="#" class="btn btn-primary">
+            <a href="/app4/" class="btn btn-primary">
               Request System Access
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
